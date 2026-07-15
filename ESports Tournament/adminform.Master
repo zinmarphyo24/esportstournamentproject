@@ -1,0 +1,147 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="adminform.master.cs" Inherits="ESports_Tournament.adminform" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+<title>Esports Tournament Management</title>
+    <!-- fav icon -->
+	<link href="image/logo1.jpg" rel="icon" type="image/jpg" sizes="64x64" />
+
+    <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link rel="stylesheet" href="./asset/style.css">
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        
+    <div class="wrapper">
+        <aside id="sidebar">
+            <div class="d-flex">
+                <button class="toggle-btn" type="button">
+                    <i class="lni lni-grid-alt"></i>
+                </button>
+                <div class="sidebar-logo">
+                    <a href="#">ESports Tournament</a>
+                </div>
+            </div>
+            <ul class="sidebar-nav">
+                <li class="sidebar-item">
+                    <a href="./dashboard.aspx" class="sidebar-link">
+                        <i class="lni lni-user"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link collapsed has-dropdown" data-bs-toggle="collapse"
+                        data-bs-target="#auth" aria-expanded="false" aria-controls="auth">
+                        <i class="lni lni-protection"></i>
+                        <span>Tournaments</span>
+                    </a>
+                    <ul id="auth" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
+                        <li class="sidebar-item">
+                            <a href="createtournament.aspx" class="sidebar-link">Add Tournament</a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="tournamentlist.aspx" class="sidebar-link">Tournament List</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="sidebar-item">
+                    <a href="teamlist.aspx" class="sidebar-link">
+                        <i class="lni lni-agenda"></i>
+                        <span>Team</span>
+                    </a>
+                </li>
+                
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link collapsed has-dropdown" data-bs-toggle="collapse"
+                        data-bs-target="#match" aria-expanded="false" aria-controls="auth">
+                        <i class="lni lni-layout"></i>
+                        <span>Matches</span>
+                    </a>
+                    <ul id="match" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
+                        <li class="sidebar-item">
+                            <a href="matchescreate.aspx" class="sidebar-link">Add Match</a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="matcheslist.aspx" class="sidebar-link">Matches List</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="sidebar-item">
+                    <a href="requestregisterlist.aspx" class="sidebar-link">
+                        <i class="lni lni-popup"></i>
+                        <span>Request Tournament</span>
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="contact.aspx" class="sidebar-link">
+                        <i class="lni lni-cog"></i>
+                        <span>Contact Us</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+        <div class="main">
+            <nav class="navbar navbar-expand px-4 py-3">
+                <form action="#" class="d-none d-sm-inline-block">
+                <div class="input-group input-group-navbar">
+                  
+                </div>
+                </form>
+                <div class="navbar-collapse collapse">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a href="systemhomepage.aspx" class="nav-icon pe-md-0">
+                                <span>Logout</span>
+                                <i class="lni lni-exit"></i>
+                            </a>
+                            
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+                <main class="content px-3 py-4">
+                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+        
+                    </asp:ContentPlaceHolder>
+                </main>
+            <footer class="footer">
+                <div class="container-fluid">
+                    <div class="row text-body-secondary">
+                        <div class="col-6 text-start">
+                            <a class="text-body-secondary" href=" #">
+                                <strong>&copy; Copyright <span id="autoyear"></span> - Make by Group-III</strong>
+                            </a>
+                        </div>
+                        <div class="col-6 text-end text-body-secondary d-none d-md-block">
+
+                        </div>
+                    </div>
+                </div>
+            </footer>
+            <div class="navbar-collapse collapse">
+                
+            </div>
+            
+        </div>
+    </div>
+    </form>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+        crossorigin="anonymous"></script>
+    <script src="./asset/script.js"></script>
+    
+    <!-- custom js -->
+	<script type="text/javascript">
+	    const autoyear = document.getElementById('autoyear');
+	    const getyear = new Date().getUTCFullYear();
+	    autoyear.textContent = getyear;
+	</script>
+</body>
+</html>
